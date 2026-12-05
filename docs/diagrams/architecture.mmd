@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph Client["Client (buildwatch process)"]
+        CLI["cli/ (clap)"]
+        TUI["tui/ (ratatui)"]
+        WEB["web/ (axum + guard)"]
+        CORE["Core"]
+        COL["Collector (per host)"]
+        PROBE["probe/ parsers"]
+        SES["sessions/ (tmux, claude)"]
+        VM["vm/ adapters"]
+        STATE["StateStore"]
+        JOBS["JobQueue + JobStore"]
+        OWNER["jobs owner (lock + socket)"]
+        EXP["export/ (opt-in)"]
+        TR["Transport (SshTransport)"]
+        CLI --> CORE
+        TUI --> CORE
+        WEB --> CORE
+        CORE --> COL
+        CORE --> JOBS
+        COL --> PROBE
+        COL --> SES
+        COL --> VM
+        COL --> STATE
+        STATE -- "Event broadcast" --> TUI
+        STATE -- "SSE" --> WEB
+        JOBS --> OWNER
+        JOBS --> EXP
+        COL --> TR
+        JOBS --> TR
+        VM --> TR
+    end
+    TR -- "ssh (ControlMaster)" --> H1["Linux host"]
+    TR -- "ssh" --> H2["macOS host"]
+    TR -- "ssh (ProxyJump)" --> H3["Windows host / guest"]
+    Browser["Browser (loopback)"] --> WEB

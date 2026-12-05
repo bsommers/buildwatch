@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{CSRF_TOKEN}}">
+<title>buildwatch</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <span class="brand">buildwatch</span>
+  <nav>
+    <a href="#/overview" data-page="overview">Overview</a>
+    <a href="#/jobs" data-page="jobs">Jobs</a>
+    <a href="#/vms" data-page="vms">VMs</a>
+    <a href="#/sessions" data-page="sessions">Sessions</a>
+  </nav>
+  <span id="conn" class="badge st-unknown">CONNECTING</span>
+  <span id="paused" class="badge st-stale" hidden>POLLING PAUSED</span>
+  <button id="refresh-all" type="button">Refresh all</button>
+</header>
+<div id="messages" role="status" aria-live="polite"></div>
+<main id="main"><p>Loading...</p></main>
+<noscript><p>This page needs JavaScript. The JSON API is under /api/.</p></noscript>
+</body>
+</html>

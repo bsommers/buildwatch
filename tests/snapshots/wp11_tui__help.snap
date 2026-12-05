@@ -1,0 +1,30 @@
+---
+source: tests/wp11_tui.rs
+expression: "screen(&app, &d)"
+---
+buildwatch [1 Overview]  2 Host   3 Jobs   4 VMs   5 Sessions
++ Hosts (3) -------------------------------------------------------------------------------------------------+
+|  Host           Reach       RTT    Load      Mem          Disk         VMs   Jobs Claude Data              |
+|> buildbox       [x] up      23ms   6.50/24   24.0/64.0G   87% /home    1/1   2    1      fresh             |
+|  mac            [x] u+ Help --------------------------------------------------------+    stale             |
+|  winx64 (ro)    [!] d|1-5 / Tab   switch screen: Overview Host Jobs VMs Sessions    |    unknown           |
+|                      |Up/Down     select   PgUp/PgDn/Home/End jump                  |                      |
+|                      |r           refresh all hosts now                             |                      |
+|                      |Overview    Enter opens the selected host                     |                      |
+|                      |Host        Left/Right previous/next host                     |                      |
+|                      |Jobs        n new job, c cancel (confirm), Enter follow log   |                      |
+|                      |            log: PgUp/PgDn scroll, End follow, Esc close      |                      |
+|                      |VMs         s start, x stop (confirm), v status               |                      |
+|                      |Sessions    a attach (ssh -t), k kill (confirm),              |                      |
+|                      |            t show/hide buildwatch bw-* job sessions          |                      |
+|                      |q / Ctrl-C  quit        ? this help (any key closes)          |                      |
+|                      |                                                              |                      |
+|                      |Markers: [x] up/ok  [~] in progress  [!] down/failed          |                      |
+|                      |         [?] unknown  [-] stopped  [.] queued                 |                      |
+|                      |Data: fresh | stale (older than 3 polls) | unknown            |                      |
+|                      +--------------------------------------------------------------+                      |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
+Enter host  r refresh  ? help  q quit

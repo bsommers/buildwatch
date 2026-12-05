@@ -1,0 +1,14 @@
+@@bw section=claude_procs v=1
+28912	/Users/user/src/src/proj1	1796341043
+94900	/Users/user	1796340664
+8838	/Users/user/src/src/proj1	1796341043
+9384	/Users/user/src/src/proj1	1796341043
+9889	/Users/user/src/src/proj1	1796341043
+22999	/Users/user/src/src/proj3	1796083194
+83851	/Users/user/src/src/proj6	1796304252
+23431	/Users/user/src/src/proj4	1796310055
+23486	-	-
+23422	-	-
+35125	/Users/user/src/src/proj5	1796437513
+13410	/Users/user/src/src/proj2	-
+@end

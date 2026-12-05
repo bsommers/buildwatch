@@ -1,0 +1,30 @@
+---
+source: tests/wp11_tui.rs
+expression: "screen(&app, &d)"
+---
+buildwatch  1 Overview   2 Host   3 Jobs  [4 VMs]  5 Sessions
++ VMs (3), no data: winx64 [unknown] ------------------------------------------------------------------------+
+|  Host       Adapter        Name             State        Actions           Data    Detail                  |
+|> buildbox   lin-devvm      lin-devvm        [x] running  start,stop,status fresh                           |
+|  mac        tart           sonoma           [-] stopped  start,stop,status stale                           |
+|  mac        win-devvm      win-devvm        [x] running  status            stale                           |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
+s start  x stop  v status  ? help  q quit

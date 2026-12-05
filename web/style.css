@@ -1,0 +1,61 @@
+/* buildwatch: plain CSS, light and dark. Status colours always come with a text label. */
+:root {
+  --bg: #f7f7f5; --fg: #1d1d1b; --muted: #6b6b66; --line: #d9d9d4; --panel: #ffffff;
+  --ok: #1f7a3a; --ok-bg: #e3f3e7; --run: #1c5fa8; --run-bg: #e2edf9;
+  --down: #b3261e; --down-bg: #fbe5e3; --stale: #8a5a00; --stale-bg: #fdf0d5;
+  --unk: #55554f; --unk-bg: #ececea; --link: #1c5fa8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --fg: #e8e8e3; --muted: #9c9c95; --line: #33332f; --panel: #1f1f1d;
+    --ok: #7fd18f; --ok-bg: #1d3323; --run: #8ab8f0; --run-bg: #1b2a3d;
+    --down: #f29b93; --down-bg: #3d1f1c; --stale: #f0c46c; --stale-bg: #3a2f17;
+    --unk: #c2c2bb; --unk-bg: #2c2c29; --link: #8ab8f0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 16px;
+  background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+.brand { font-weight: 700; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { padding: 4px 10px; border-radius: 4px; color: var(--fg); text-decoration: none; }
+nav a.active, nav a:hover { background: var(--unk-bg); }
+main { padding: 8px 16px 32px; }
+h1 { font-size: 20px; margin: 12px 0; }
+h2 { font-size: 16px; margin: 20px 0 8px; }
+h2 small, .empty, .loginfo { color: var(--muted); font-weight: normal; }
+a { color: var(--link); }
+table { border-collapse: collapse; width: 100%; background: var(--panel); }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+td code { font-size: 12px; word-break: break-all; }
+button { font: inherit; padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: progress; }
+button.danger { color: var(--down); border-color: var(--down); }
+button.link { border: 0; background: none; color: var(--link); padding: 0 4px; }
+.actions { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+select, input { font: inherit; padding: 2px 4px; background: var(--panel); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 4px; }
+.form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.badge { display: inline-block; padding: 0 6px; border-radius: 3px; font-size: 12px;
+  font-weight: 700; letter-spacing: 0.02em; border: 1px solid currentColor; white-space: nowrap; }
+.st-ok { color: var(--ok); background: var(--ok-bg); }
+.st-run { color: var(--run); background: var(--run-bg); }
+.st-down { color: var(--down); background: var(--down-bg); }
+.st-stale { color: var(--stale); background: var(--stale-bg); }
+.st-unknown { color: var(--unk); background: var(--unk-bg); }
+.secerr { color: var(--stale); margin: 4px 0; word-break: break-word; }
+#messages { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column;
+  gap: 6px; max-width: 480px; z-index: 2; }
+.msg { padding: 6px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel);
+  word-break: break-word; }
+.msg.ok { border-color: var(--ok); }
+.msg.error { border-color: var(--down); color: var(--down); }
+pre.log { background: #0f0f0e; color: #e4e4de; padding: 8px; max-height: 70vh; overflow: auto;
+  white-space: pre-wrap; word-break: break-all; font-size: 12px; border-radius: 4px; }
+.attach { padding: 8px; border: 1px solid var(--run); border-radius: 4px; background: var(--run-bg); margin: 8px 0; }
+.attach input.cmd { width: min(100%, 900px); font-family: ui-monospace, monospace; font-size: 12px; }

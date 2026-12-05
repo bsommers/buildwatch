@@ -1,0 +1,30 @@
+---
+source: tests/wp11_tui.rs
+expression: hidden
+---
+buildwatch  1 Overview   2 Host   3 Jobs   4 VMs  [5 Sessions]
++ Sessions (3, 1 bw-* job sessions hidden, t shows) ---------------------------------------------------------+
+|  Host       Kind   Name                     Info           Data    Where                                   |
+|> buildbox   tmux   main                     3w attached    fresh   up 2h                                   |
+|  buildbox   claude refactor                 busy           fresh   tmux main:1.0  /home/u/src/proj         |
+|  mac        claude pid 777                  busy           stale   no tmux  /home/u/src/proj               |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
+a attach  k kill  t job sessions  ? help  q quit

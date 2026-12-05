@@ -1,0 +1,3 @@
+@@bw section=metrics v=1
+{"cpus":8,"load_pct":37.0,"mem_total_kb":16496348,"mem_free_kb":7342210,"disks":[{"mount":"C:","total":274877906944,"avail":119845416960},{"mount":"D:","total":107374182400,"avail":98234112000}]}
+@end

@@ -1,0 +1,47 @@
+buildwatch architecture (v0.1)
+==============================
+
+ CLIENT (Linux workstation; one user)
+ +-----------------------------------------------------------------------------------------------+
+ |  ~/.config/buildwatch/            buildwatch process                                          |
+ |    config.toml  (0600) ---------> +-----------------------------------------------------+     |
+ |    hosts.toml   (0600, untracked) |  Front ends                                         |     |
+ |    token        (optional)        |   cli/   (clap, --json)                             |     |
+ |                                   |   tui/   (ratatui, 5 screens)                       |     |
+ |  browser ---- loopback only ----> |   web/   (axum; guard: Host, Origin, CSRF, CSP; SSE)|     |
+ |   127.0.0.1:8792                  |        |                                            |     |
+ |                                   |        v                                            |     |
+ |                                   |  Core (core.rs) ------------------------------+     |     |
+ |                                   |   |  Collector: 1 task per host, backoff      |     |     |
+ |                                   |   |    probe/ parsers  sessions/  vm/         |     |     |
+ |                                   |   |  StateStore --> broadcast Event --> TUI/SSE     |     |
+ |                                   |   |  JobQueue + JobStore + owner (lock/socket)|     |     |
+ |                                   |   |  export/ (opt-in)                         |     |     |
+ |                                   |   v                                           |     |     |
+ |                                   |  Transport: SshTransport | FakeTransport      |     |     |
+ |                                   +-----------|-----------------------------------------+     |
+ |  ~/.local/state/buildwatch/ (0700)           |                                               |
+ |    cm/          ssh ControlMaster sockets    |                                               |
+ |    jobs.jsonl   job index (one owner)        |                                               |
+ |    jobs.lock    owner lock                   |                                               |
+ |    jobs.sock    owner socket (0600, uid)     |                                               |
+ |    catalog/     cached catalog               |                                               |
+ +----------------------------------------------|------------------------------------------------+
+                                                | system ssh: BatchMode, ConnectTimeout=8,
+                                                | ControlMaster=auto, argv only, quoted remote cmd
+            +-----------------------------------+-----------------------------+
+            v                                   v                             v
+ +----------------------+        +------------------------------+   +-----------------------+
+ | build1 (linux)       |        | mac1 (macos)                 |   | win1 (windows)        |
+ | sh -s < probe        |        | sh -s < probe (path_prepend) |   | powershell -Command - |
+ | tmux bw-<id> jobs    |        | tmux bw-<id> jobs            |   |   < probe             |
+ | flock ~/verify.lock  |        | tart, win-devvm, cvm         |   | monitor only          |
+ | lin-devvm, cvm,      |        |        |                     |   +-----------------------+
+ | gha-vm-runners       |        |        +-- ProxyJump -------------> guest VM (windows)
+ | ~/.cache/buildwatch/ |        +------------------------------+
+ |   jobs/<id>/{meta.json,log,pid,exit}
+ +----------------------+
+
+ Data flow per tick:  Collector -> ssh -> probe sections (@@bw section=... / @end)
+                      -> per-section parse (errors isolated) -> HostView -> Event -> UIs
+ Untrusted:           everything that comes back from a host (capped, sanitized before display)

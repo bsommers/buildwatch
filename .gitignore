@@ -1,0 +1,6 @@
+/target
+# Real host names, users and tokens live only in these untracked files (see docs/configuration.md).
+/hosts.local.toml
+/*.local.toml
+/dist
+/release.local.env

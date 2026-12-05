@@ -1,0 +1,30 @@
+---
+source: tests/wp11_tui.rs
+expression: "screen(&app, &d)"
+---
+buildwatch  1 Overview   2 Host  [3 Jobs]  4 VMs   5 Sessions
++ Jobs (3 active, 5 total) ----------------------------------------------------------------------------------+
+|  Host       Id                   Recipe       Repo       State          Time   Exit Note                   |
+|> buildbox   20261204-150500-0003 verify       proj       [~] wait lock  25s    -                           |
+|  buildbox   20261204-150000-0001 verify       proj       [~] running    4m     -                           |
+|  buildbox   20261204-140000-0002 build        proj       [x] ok         1m     0                           |
+|  mac        20261204-151000-0005 test         proj       [.] queued     q 20s  -                           |
+|  mac        20261204-130000-0004 build        proj       [!] failed     1m     101                         |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
++ Log 20261204-150500-0003 (following, offset 99) -----------------------------------------------------------+
+|   Compiling proj v0.1.0                                                                                    |
+|    Finished test profile                                                                                   |
+|running 12 tests                                                                                            |
+|test a ... ok                                                                                               |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
+PgUp/PgDn scroll  End follow  Esc close log  ? help  q quit

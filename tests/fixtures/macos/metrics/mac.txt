@@ -1,0 +1,42 @@
+@@bw section=metrics v=1
+os: Darwin
+loadavg: { 5.27 6.18 5.77 }
+ncpu: 12
+memsize: 51539607552
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    41963.
+Pages active:                                 687787.
+Pages inactive:                               679184.
+Pages speculative:                              6701.
+Pages throttled:                                   0.
+Pages wired down:                             271075.
+Pages purgeable:                               27868.
+"Translation faults":                     3461670371.
+Pages copy-on-write:                       295742207.
+Pages zero filled:                        2498679257.
+Pages reactivated:                         653476693.
+Pages purged:                              393817399.
+File-backed pages:                            501343.
+Anonymous pages:                              872329.
+Pages stored in compressor:                  2630749.
+Pages occupied by compressor:                1412395.
+Decompressions:                            705553633.
+Compressions:                              754354434.
+Pageins:                                    41732604.
+Pageouts:                                      85374.
+Swapins:                                     4575893.
+Swapouts:                                    6578461.
+Filesystem     1024-blocks      Used  Available Capacity  Mounted on
+/dev/disk3s1s1   971350180  13436616   94342148    13%    /
+/dev/disk3s6     971350180  10485920   94342148    11%    /System/Volumes/VM
+/dev/disk3s2     971350180   9462488   94342148    10%    /System/Volumes/Preboot
+/dev/disk3s4     971350180     82140   94342148     1%    /System/Volumes/Update
+/dev/disk1s2        512000      6164     494296     2%    /System/Volumes/xarts
+/dev/disk1s1        512000      5968     494296     2%    /System/Volumes/iSCPreboot
+/dev/disk1s3        512000       712     494296     1%    /System/Volumes/Hardware
+/dev/disk3s5     971350180 839414140   94342148    90%    /System/Volumes/Data
+/dev/disk3s7     971350180   2454068   94342148     3%    /Volumes/Nix Store
+/dev/disk3s3     971350180   1470812   94342148     2%    /Volumes/Recovery
+/dev/disk6s1    1953309744 102666872 1850350064     6%    /Volumes/ext1
+/dev/disk8s1    3906813744  31262912 3875076964     1%    /Volumes/ext2
+@end

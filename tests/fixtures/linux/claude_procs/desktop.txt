@@ -1,0 +1,21 @@
+@@bw section=claude_procs v=1
+128546	/home/user/src/src/proj2	-
+460583	/home/user/src/src/proj3	-
+480702	/home/user/edits/src/proj4	-
+951344	/home/user/src/src/proj5	1796173388
+1128502	/home/user/src/src/proj6	1795926406
+1250098	/home/user/src/src/proj7	-
+1269409	/home/user/src/src/proj8	-
+1528610	/home/user/src/src/proj12	-
+1852875	/home/user/src/src/proj13	-
+1972632	/home/user/src/src/proj14	-
+2056706	/home/user/src/src/proj15 (deleted)	-
+2616267	/home/user/src/src/proj16	1795654121
+2674632	/home/user/src/src/proj17	1796344534
+2734975	/home/user/src/src/proj18	1793937448
+2889577	/home/user/src/src/proj19	1796344534
+3140824	/home/user/src/src/proj20	-
+3313856	/home/user/src/src/proj21	1794755841
+3604322	/home/user/src/src/proj21	1794755841
+3853455	/home/user/src/src/proj9	1796438187
+@end

@@ -1,0 +1,3 @@
+@@bw section=claude_files v=1
+7010	{"pid":7010,"sessionId":"0b8f2c1e-1111-4a2b-9c3d-000000000001","cwd":"C:\\Users\\user\\src\\proj1","startedAt":1796371200000,"procStart":"2026-12-04T08:00:00.000Z","version":"2.1.336","kind":"interactive","entrypoint":"cli","pidDomain":"win32","name":"session-1","status":"idle","updatedAt":1796374800000}
+@end

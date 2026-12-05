@@ -1,0 +1,3 @@
+@@bw section=metrics v=1
+@error The term 'Get-CimInstance' is not recognized as a name of a cmdlet, function, script file, or executable program.
+@end

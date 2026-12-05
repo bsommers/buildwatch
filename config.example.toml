@@ -1,0 +1,110 @@
+# buildwatch configuration example. Full reference: docs/configuration.md.
+#
+# Copy to ~/.config/buildwatch/config.toml and `chmod 600` it. Host names, ssh aliases, users and
+# paths go in ~/.config/buildwatch/hosts.toml, which is never tracked (`[hosts.*]` tables are
+# rejected in config.toml). A copy of that example is in examples/hosts.example.toml and,
+# commented out, at the bottom of this file. buildwatch refuses to load either file when it is
+# readable by group or others. `buildwatch config check` validates both.
+#
+# Locations: $BUILDWATCH_CONFIG_DIR, else $XDG_CONFIG_HOME/buildwatch, else ~/.config/buildwatch
+# (%APPDATA%\buildwatch on Windows). All names below are placeholders.
+
+# ---------------------------------------------------------------------------------------------
+# Recipes: the only commands buildwatch dispatches. Names must match [A-Za-z0-9._:@-]{1,64}.
+#   class  "verify" (one at a time per host, serialized with `flock` on the host's verify_lock),
+#          "build"  (up to the host's build_slots at once) or
+#          "other"  (unbounded).
+#   cwd    optional; `{repo}` (the configured path of the chosen repo on the chosen host) is the
+#          only template.
+#   argv   the command, as separate arguments (never a shell string).
+#   env    optional extra environment variables for the job.
+[recipes.verify]
+class = "verify"
+cwd = "{repo}"
+argv = ["scripts/verify.sh"]
+env = { CARGO_BUILD_JOBS = "4" }
+
+[recipes.release-build]
+class = "build"
+cwd = "{repo}"
+argv = ["cargo", "build", "--release"]
+
+[recipes.test]
+class = "build"
+cwd = "{repo}"
+argv = ["cargo", "test"]
+
+# ---------------------------------------------------------------------------------------------
+# Repos: repo name -> host -> path on that host (`~/` is the remote home). Hosts must exist in
+# hosts.toml. `buildwatch job run <host> <recipe> --repo <name>` picks the path for that host.
+[repos]
+# myproject = { buildbox = "~/src/myproject", mac = "~/src/myproject" }
+
+# ---------------------------------------------------------------------------------------------
+# Web UI (`buildwatch serve`). v0.1 accepts loopback binds only; anything else is refused.
+[web]
+bind = "127.0.0.1:8792"
+# token_file = "~/.config/buildwatch/token"   # `buildwatch token new`; reserved for non-loopback binds
+
+# ---------------------------------------------------------------------------------------------
+# Host catalog (read-only) for `buildwatch catalog sync`: a GitHub repo with an INDEX.md that has
+# a Markdown "Hosts" table, plus hosts/<name>.txt survey files. The GitHub token is fetched with
+# `gh auth token --user <gh_user>` and only passed to the `gh` child; it is never stored or logged.
+# Omit gh_user to use gh's default account.
+# [catalog]
+# repo = "<owner>/<catalog-repo>"
+# gh_user = "<github user>"
+
+# ---------------------------------------------------------------------------------------------
+# Optional exporters of job state changes, off by default. Failures are logged once and never
+# block the queue.
+[export.build_tracker]
+enabled = false
+# track_py = "~/src/build-tracker/track.py"   # run as: python3 <track_py> set <id> <state> <note>
+# dir = "~/.local/state/buildwatch/tracker"
+
+[export.gantt]
+enabled = false
+# dir = "~/src/myproject/.tracker"            # events go to <dir>/events/<agent_id>.jsonl
+# agent_id = "buildwatch"                     # default: one agent (Gantt bar) per job id
+
+# ---------------------------------------------------------------------------------------------
+# hosts.toml example (placeholder names; put the real ones only in your own hosts.toml):
+#
+# [hosts.buildbox]
+# ssh_alias = "buildbox"            # a Host entry in ~/.ssh/config; or host/user/port below
+# # host = "build1.example.com"     # used when ssh_alias is unset
+# # user = "user"
+# # port = 22
+# # ssh_args = ["-o", "IdentitiesOnly=yes"]   # extra ssh options, one argv element each
+# os = "linux"                      # linux | macos | windows
+# # enabled = true                  # false: configured but never polled
+# # monitor_only = false            # true: no dispatch, VM or session actions
+# poll = { metrics = "15s", builds = "10s", sessions = "30s", vms = "60s" }
+# # (also builds_idle = "30s" and jobs = "5s")
+# verify_lock = "~/verify.lock"     # shared with manual `flock $HOME/verify.lock ...` verifies
+# build_slots = 2
+# # lock_files = ["~/release.lock"] # extra lock files whose holders the probe reports
+# # jobs_dir = "~/.cache/buildwatch/jobs"
+# vm_adapters = ["lin-devvm", "cvm", "gha-vm-runners"]
+# lin_devvm_dir = "~/src/lin-devvm"
+# gha_runners_dir = "~/src/gha-vm-runners"
+# gha_runners_vm_name = "gha-runners"     # the VM gha-vm-runners.sh manages (default)
+# # cvm_bin = "~/bin/cvm"           # default: cvm on PATH
+#
+# [hosts.mac]
+# ssh_alias = "mac"
+# os = "macos"
+# # Put in front of the remote PATH for every command (non-interactive ssh on macOS gets only
+# # the system PATH, which misses Homebrew's tart, tmux, python3). Absolute or ~/ paths, no ':'.
+# path_prepend = ["/opt/homebrew/bin", "/opt/homebrew/sbin", "/usr/local/bin"]
+# vm_adapters = ["win-devvm", "tart", "cvm"]
+# win_devvm_dir = "~/src/win-devvm"
+# win_devvm_name = "win-devvm"      # the checkout's VM_NAME (default)
+# # win_devvm_monitor_only = true   # default: status only, no start/stop
+#
+# [hosts.winarm]
+# ssh_alias = "winarm"
+# proxy_jump = "mac"
+# os = "windows"
+# monitor_only = true

@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant User
+    participant CLI as buildwatch job run
+    participant Owner as serve / TUI (owns jobs.lock)
+    participant Q as JobQueue
+    participant H as Host
+    User->>CLI: job run build1 verify --repo myproject --follow
+    alt another process owns jobs.lock
+        CLI->>Owner: JSON request over jobs.sock (submit)
+        Owner->>Q: submit
+    else lock is free
+        CLI->>CLI: take jobs.lock, own the queue
+        CLI->>Q: submit, then drive the queue
+    end
+    Q->>Q: Queued (verify: 1 per host)
+    Q->>H: mkdir <jobs_dir>/<id>, write meta.json
+    Q->>H: detached tmux session bw-<id>: flock <verify_lock> argv..., writes log, pid, exit
+    Q->>Q: Running
+    loop every 2 s while following
+        CLI->>H: read log from offset (<= 256 KiB)
+        H-->>CLI: chunk, next_offset
+    end
+    H-->>Q: exit file present
+    Q->>Q: Succeeded / Failed

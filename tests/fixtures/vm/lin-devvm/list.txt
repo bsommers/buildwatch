@@ -1,0 +1,6 @@
+ Id   Name               State
+-----------------------------------
+ 3    lin-ubuntu-dev     running
+ -    lin-arch-ai        shut off
+ 7    lin-fedora-build   paused
+ 9    lin-debian-dev     in shutdown

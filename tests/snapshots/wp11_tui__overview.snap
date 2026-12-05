@@ -1,0 +1,30 @@
+---
+source: tests/wp11_tui.rs
+expression: "screen(&App::new(), &d)"
+---
+buildwatch [1 Overview]  2 Host   3 Jobs   4 VMs   5 Sessions
++ Hosts (3) -------------------------------------------------------------------------------------------------+
+|  Host           Reach       RTT    Load      Mem          Disk         VMs   Jobs Claude Data              |
+|> buildbox       [x] up      23ms   6.50/24   24.0/64.0G   87% /home    1/1   2    1      fresh             |
+|  mac            [x] up      4ms    1.25/12   24.0/32.0G   50% /        1/2   1    1      stale             |
+|  winx64 (ro)    [!] down    -      -         -            -            -     0    -      unknown           |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
+|                                                                                                            |
++------------------------------------------------------------------------------------------------------------+
+Enter host  r refresh  ? help  q quit

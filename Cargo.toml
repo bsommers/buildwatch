@@ -1,0 +1,52 @@
+[package]
+name = "buildwatch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+description = "Watch and drive builds, VMs and agent sessions across a few machines over SSH"
+publish = false
+
+# WP0 owns this file. Every dependency any work package needs is declared here
+# (docs/PLAN.md section 13), so later work packages never edit it.
+[dependencies]
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+axum = "0.8.9"
+base64 = "0.23.1"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+crossterm = "0.29.0"
+dirs = "7.0.0"
+futures = "0.3.34"
+humantime = "2.4.0"
+humantime-serde = "1.1.1"
+rand = "0.10.4"
+ratatui = "0.30.2"
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+subtle = "2.6.1"
+thiserror = "2.0.21"
+time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "signal", "io-util", "fs", "net"] }
+tokio-stream = { version = "0.1.19", features = ["sync"] }
+toml = "1.2.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+insta = "1.49.0"
+proptest = "1.12.0"
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[lints.cargo]
+# Dependencies are declared up front for later work packages (WP0 contract). Remove this once
+# every work package has landed, so stray dependencies are reported again.
+unused_dependencies = "allow"

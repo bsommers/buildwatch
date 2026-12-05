@@ -1,0 +1,4 @@
+VM gha-runners: running
+owner-a/repo-one: gha-runners-owner-a-repo-one online [self-hosted,Linux,X64,kvm]
+owner-a/repo-two: gha-runners-owner-a-repo-two offline [self-hosted,Linux,X64,kvm]
+owner-b/repo-three: gha-runners-owner-b-repo-three online [self-hosted,Linux,X64,kvm]

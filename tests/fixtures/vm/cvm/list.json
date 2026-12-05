@@ -1,0 +1,20 @@
+[
+  {
+    "name": "kvmdev",
+    "backend": "kvm",
+    "created": "2026-03-05T01:56:12Z",
+    "disk": "/home/user/.config/cvm/vms/kvmdev/disk.qcow2",
+    "workspace": "/home/user/.config/cvm/vms/kvmdev/workspace",
+    "status": "stopped"
+  },
+  {
+    "name": "devbox",
+    "backend": "kvm",
+    "agent": "claude",
+    "created": "2026-11-29T05:58:24Z",
+    "workspace": "/home/user/.config/cvm/vms/devbox/workspace",
+    "disk": "/home/user/.config/cvm/vms/devbox/disk.qcow2",
+    "ssh_trust": "pinned",
+    "status": "running"
+  }
+]

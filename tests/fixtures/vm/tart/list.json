@@ -1,0 +1,32 @@
+[
+  {
+    "Accessed" : "2026-11-30T10:12:44Z",
+    "Disk" : 50,
+    "Name" : "sequoia-base",
+    "Running" : true,
+    "Size" : 24,
+    "SizeOnDisk" : 24,
+    "Source" : "local",
+    "State" : "running"
+  },
+  {
+    "Accessed" : "2026-11-02T08:01:10Z",
+    "Disk" : 80,
+    "Name" : "xcode-ci",
+    "Running" : false,
+    "Size" : 41,
+    "SizeOnDisk" : 41,
+    "Source" : "local",
+    "State" : "stopped"
+  },
+  {
+    "Accessed" : "2026-10-20T15:30:00Z",
+    "Disk" : 50,
+    "Name" : "ghcr.io/cirruslabs/macos-sequoia-base:latest",
+    "Running" : false,
+    "Size" : 24,
+    "SizeOnDisk" : 24,
+    "Source" : "OCI",
+    "State" : "stopped"
+  }
+]

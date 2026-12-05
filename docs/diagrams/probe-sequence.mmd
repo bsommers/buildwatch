@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as Collector (host task)
+    participant T as SshTransport
+    participant H as Host
+    participant S as StateStore
+    participant U as TUI / web
+    C->>C: interval due, no probe in flight, not backing off
+    C->>T: exec_stdin(["sh","-s","--",locks...], probe/unix.sh)
+    T->>H: ssh -o BatchMode=yes -o ControlMaster=auto ... -- 'sh' '-s' ...
+    H-->>T: @@bw section=metrics ... @end ... @@bw section=claude_procs ... @end
+    T-->>C: stdout (<= 1 MiB)
+    alt connect failure or timeout
+        C->>C: backoff 15/30/60/120/300 s (+/-20 %)
+        C->>S: Reach::Down
+    else output received
+        C->>C: parse each section independently
+        C->>S: update sections (value, observed_at, error)
+    end
+    S-->>U: Event::HostUpdated

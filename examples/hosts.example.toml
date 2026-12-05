@@ -1,0 +1,41 @@
+# buildwatch hosts.toml example. Copy to ~/.config/buildwatch/hosts.toml, replace the
+# placeholder names with your own, and `chmod 600` it. Never commit your real hosts.toml.
+# Every key is documented in docs/configuration.md.
+
+[hosts.buildbox]
+ssh_alias = "buildbox"            # a Host entry in ~/.ssh/config; or host/user/port below
+# host = "build1.example.com"     # used when ssh_alias is unset
+# user = "user"
+# port = 22
+# ssh_args = ["-o", "IdentitiesOnly=yes"]   # extra ssh options, one argv element each
+os = "linux"                      # linux | macos | windows
+# enabled = true                  # false: configured but never polled
+# monitor_only = false            # true: no dispatch, VM or session actions
+poll = { metrics = "15s", builds = "10s", sessions = "30s", vms = "60s" }
+# (also builds_idle = "30s" and jobs = "5s")
+verify_lock = "~/verify.lock"     # shared with manual `flock $HOME/verify.lock ...` verifies
+build_slots = 2
+# lock_files = ["~/release.lock"] # extra lock files whose holders the probe reports
+# jobs_dir = "~/.cache/buildwatch/jobs"
+vm_adapters = ["lin-devvm", "cvm", "gha-vm-runners"]
+lin_devvm_dir = "~/src/lin-devvm"
+gha_runners_dir = "~/src/gha-vm-runners"
+gha_runners_vm_name = "gha-runners"     # the VM gha-vm-runners.sh manages (default)
+# cvm_bin = "~/bin/cvm"           # default: cvm on PATH
+
+[hosts.mac]
+ssh_alias = "mac"
+os = "macos"
+# Put in front of the remote PATH for every command (non-interactive ssh on macOS gets only
+# the system PATH, which misses Homebrew's tart, tmux, python3). Absolute or ~/ paths, no ':'.
+path_prepend = ["/opt/homebrew/bin", "/opt/homebrew/sbin", "/usr/local/bin"]
+vm_adapters = ["win-devvm", "tart", "cvm"]
+win_devvm_dir = "~/src/win-devvm"
+win_devvm_name = "win-devvm"      # the checkout's VM_NAME (default)
+# win_devvm_monitor_only = true   # default: status only, no start/stop
+
+[hosts.winarm]
+ssh_alias = "winarm"
+proxy_jump = "mac"
+os = "windows"
+monitor_only = true

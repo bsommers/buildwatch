@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Queued: submit
+    Queued --> Cancelled: cancel (dropped locally)
+    Queued --> Starting: slot free
+    Starting --> Running: launched in tmux bw-<id>
+    Starting --> Failed: launch error
+    Running --> Succeeded: exit 0
+    Running --> Failed: exit != 0
+    Running --> Cancelling: cancel
+    Cancelling --> Cancelled: SIGTERM, 10 s grace, SIGKILL
+    Running --> Lost: no exit file and pid gone (reconcile)
+    Succeeded --> [*]
+    Failed --> [*]
+    Cancelled --> [*]
+    Lost --> [*]

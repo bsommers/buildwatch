@@ -1,0 +1,26 @@
+@@bw section=metrics v=1
+os: Linux
+loadavg: 5.36 10.37 13.37 2/1459 1182456
+ncpu: 24
+MemTotal:       65173384 kB
+MemFree:         4801736 kB
+MemAvailable:   56516196 kB
+Buffers:              28 kB
+Cached:         54496764 kB
+Filesystem       1024-blocks      Used Available Capacity Mounted on
+dev                 32455152         0  32455152       0% /dev
+run                 32586692      2340  32584352       1% /run
+efivarfs                 256       176        76      71% /sys/firmware/efi/efivars
+/dev/mapper/root   998088704 166158668 829910628      17% /
+tmpfs               32586692       928  32585764       1% /dev/shm
+none                    1024         0      1024       0% /run/credentials/systemd-journald.service
+none                    1024         0      1024       0% /run/credentials/systemd-resolved.service
+/dev/mapper/root   998088704 166158668 829910628      17% /home
+/dev/mapper/root   998088704 166158668 829910628      17% /var/log
+/dev/mapper/root   998088704 166158668 829910628      17% /var/cache/pacman/pkg
+/dev/sdb1            2093040    184288   1908752       9% /boot
+tmpfs               32586692   2031820  30554872       7% /tmp
+tmpfs                6517336     28124   6489212       1% /run/user/1000
+/dev/sdc1            6362968   6362968         0     100% /run/media/user/USB
+none                    1024         4      1020       1% /run/credentials/libvirtd.service
+@end

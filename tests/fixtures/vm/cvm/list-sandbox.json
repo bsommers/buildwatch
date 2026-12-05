@@ -1,0 +1,9 @@
+[
+  {
+    "name": "sandbox1",
+    "backend": "docker",
+    "created": "2026-11-01T00:00:00Z",
+    "workspace": "/home/user/.config/cvm/vms/sandbox1/workspace",
+    "status": "ready"
+  }
+]

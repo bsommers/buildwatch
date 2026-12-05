@@ -1,0 +1,2 @@
+@@bw section=tmux_panes v=1
+@end

@@ -1,0 +1,3 @@
+@@bw section=tmux_panes v=1
+myproject	0	0	3260186
+@end
